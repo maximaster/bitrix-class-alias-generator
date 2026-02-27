@@ -1,0 +1,23 @@
+{
+    "name": "maximaster/bitrix-aliases",
+    "type": "library",
+    "license": "MIT",
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": "^8.3"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1.31"
+    },
+    "extra": {
+        "phpstan": {
+            "includes": [
+                "phpstan-package.neon"
+            ]
+        }
+    },
+    "bin": [
+        "bin/console.php"
+    ]
+}
