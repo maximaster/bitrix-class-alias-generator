@@ -65,11 +65,9 @@ final readonly class Generator
     {
         $lines = ['<?php', ''];
         foreach ($aliases as $old => $new) {
-            $lines[] = sprintf('class_alias(\'%s\', \'%s\');', $new, $old);
+            $lines[] = sprintf("class_alias('%s', '%s');", $new, $old);
         }
 
-        $lines[] = '';
-
-        return implode(PHP_EOL, $lines);
+        return implode(PHP_EOL, $lines) . PHP_EOL;
     }
 }
