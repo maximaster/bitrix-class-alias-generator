@@ -2,27 +2,47 @@
 
 Генерирует файл алиасов классов для новых версий ядра Битрикса для нормальной работы в IDE/LSP.
 
-## Сборка
+## Использование
+
+### Установка в проект через Composer
 
 ```bash
-docker build -t bitrix-aliases:1.0.0 .
+composer require --dev maximaster/bitrix-class-alias-generator
+./vendor/bin/bitrix-class-alias-generator --help
+```
+
+### Через Docker
+
+```bash
+docker pull ghcr.io/maximaster/bitrix-class-alias-generator:latest
 ```
 
 ## Примеры запуска
 
-### Использование с модулями
+### CLI через Composer
 
 ```bash
-docker run --rm -u $(id -u):$(id -g) -v $(pwd):$(pwd) bitrix-aliases:1.0.0 \
+./vendor/bin/bitrix-class-alias-generator \
   --document-root $(pwd)/htdocs \
   --module main \
   --output $(pwd)/var/stubs
 ```
 
-### Прямое указание путей к файлам
+### Docker с модулями
 
 ```bash
-docker run --rm -u $(id -u):$(id -g) -v $(pwd):$(pwd) bitrix-aliases:1.0.0 \
+docker run --rm -u $(id -u):$(id -g) -v $(pwd):$(pwd) \
+  ghcr.io/maximaster/bitrix-class-alias-generator:latest \
+  --document-root $(pwd)/htdocs \
+  --module main \
+  --output $(pwd)/var/stubs
+```
+
+### Docker с прямым указанием путей к файлам
+
+```bash
+docker run --rm -u $(id -u):$(id -g) -v $(pwd):$(pwd) \
+  ghcr.io/maximaster/bitrix-class-alias-generator:latest \
   --document-root $(pwd)/htdocs \
   --alias-path $(pwd)/htdocs/bitrix/modules/main/include/compatibility.php \
   --output $(pwd)/var/stubs
