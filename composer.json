@@ -1,0 +1,17 @@
+{
+  "name": "maximaster/bitrix-class-alias-generator",
+  "description": "Генератор алиасов классов Битрикса для IDE/LSP",
+  "type": "library",
+  "license": "MIT",
+  "prefer-stable": true,
+  "require": {
+    "php": "^8.3"
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.1.31",
+    "phpunit/phpunit": "^11.0"
+  },
+  "bin": [
+    "bin/bitrix-class-alias-generator"
+  ]
+}
