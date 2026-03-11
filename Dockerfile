@@ -5,4 +5,4 @@ WORKDIR /app
 COPY src/ ./src/
 COPY bin/ ./bin/
 
-ENTRYPOINT ["php", "/app/bin/console.php"]
+ENTRYPOINT ["php", "/app/bin/bitrix-class-alias-generator"]
