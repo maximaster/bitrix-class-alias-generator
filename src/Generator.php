@@ -40,9 +40,9 @@ final readonly class Generator
     /**
      * @return non-empty-array<non-empty-string, non-empty-string>
      */
-    private function extractAliases(string $content): array
+    public function extractAliases(string $content): array
     {
-        if (preg_match(self::PATTERN, $content, $matches) === false) {
+        if (preg_match(self::PATTERN, $content, $matches) !== 1) {
             throw new RuntimeException('Cannot find registerClassAliases array in source file');
         }
 
@@ -78,13 +78,13 @@ final readonly class Generator
     /**
      * @param non-empty-array<non-empty-string, non-empty-string> $aliases
      */
-    private function generatePhpFile(array $aliases): string
+    public function generatePhpFile(array $aliases): string
     {
         $lines = ['<?php', ''];
         foreach ($aliases as $old => $new) {
             $lines[] = sprintf("class_alias('%s', '%s');", $new, $old);
         }
 
-        return implode(PHP_EOL, $lines) . PHP_EOL;
+        return implode("\n", $lines) . "\n";
     }
 }

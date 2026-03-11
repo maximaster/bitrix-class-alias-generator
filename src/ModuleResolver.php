@@ -11,18 +11,14 @@ final class ModuleResolver
     private const string FILE_PATTERN_COMPATIBILITY = '%s/bitrix/modules/%s/include/compatibility.php';
     private const string FILE_PATTERN_CLASSES = '%s/bitrix/modules/%s/compatibility.php';
 
-    /**
-     * @var non-empty-list<non-empty-string>
-     */
-    private static array $filePatterns = [
+    private const array FILE_PATTERNS = [
         self::FILE_PATTERN_COMPATIBILITY,
         self::FILE_PATTERN_CLASSES,
     ];
 
     public function __construct(
         private readonly string $documentRoot
-    ) {
-    }
+    ) {}
 
     /**
      * @return non-empty-string
@@ -30,11 +26,11 @@ final class ModuleResolver
     public function resolve(string $moduleName): string
     {
         $checkedPaths = [];
-        foreach (self::$filePatterns as $pattern) {
+        foreach (self::FILE_PATTERNS as $pattern) {
             $fullPath = sprintf($pattern, $this->documentRoot, $moduleName);
             $checkedPaths[] = $fullPath;
 
-            if ($fullPath === '' || file_exists($fullPath) === false) {
+            if (file_exists($fullPath) === false) {
                 continue;
             }
 
@@ -42,7 +38,7 @@ final class ModuleResolver
         }
 
         $pathsList = implode(PHP_EOL, array_map(
-            static fn (string $path): string => sprintf('  - %s', $path),
+            static fn(string $path): string => sprintf('  - %s', $path),
             $checkedPaths
         ));
 
