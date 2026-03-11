@@ -8,23 +8,24 @@ use RuntimeException;
 
 final readonly class Generator
 {
-    private const string FILE_PATH = '/bitrix/modules/main/include';
     private const string FILE_NAME = '/compatibility.php';
     private const string PATTERN = '/registerClassAliases\s*\(\s*\[(.*?)\]\s*\)/s';
 
-    public function generate(string $documentRoot, string $destinationPath): void
+    /**
+     * @param non-empty-list<non-empty-string> $sourcePaths
+     */
+    public function generate(array $sourcePaths, string $destinationPath): void
     {
-        $sourcePath = $documentRoot . self::FILE_PATH . self::FILE_NAME;
-        if (file_exists($sourcePath) === false) {
-            throw new RuntimeException(sprintf('Compatibility file not found: %s', $sourcePath));
+        $aliases = [];
+        foreach ($sourcePaths as $sourcePath) {
+            $content = file_get_contents($sourcePath);
+            if ($content === false) {
+                throw new RuntimeException(sprintf('Cannot read compatibility file: %s', $sourcePath));
+            }
+
+            $aliases = array_merge($aliases, $this->extractAliases($content));
         }
 
-        $content = file_get_contents($sourcePath);
-        if ($content === false) {
-            throw new RuntimeException(sprintf('Cannot read compatibility file: %s', $sourcePath));
-        }
-
-        $aliases = $this->extractAliases($content);
         $output = $this->generatePhpFile($aliases);
 
         if (is_dir($destinationPath) === false && mkdir($destinationPath, 0755, true) === false) {
@@ -37,7 +38,7 @@ final readonly class Generator
     }
 
     /**
-     * @return array<string, string>
+     * @return non-empty-array<non-empty-string, non-empty-string>
      */
     private function extractAliases(string $content): array
     {
@@ -50,16 +51,32 @@ final readonly class Generator
 
         $aliases = eval($phpCode);
 
-        if (!is_array($aliases)) {
+        if (is_array($aliases) === false) {
             throw new RuntimeException('Extracted content is not an array');
         }
 
-        /** @var array<string, string> $aliases */
-        return $aliases;
+        if ($aliases === []) {
+            throw new RuntimeException('Aliases array is empty');
+        }
+
+        $validatedAliases = [];
+        foreach ($aliases as $key => $value) {
+            if (is_string($key) === false || $key === '' || is_string($value) === false || $value === '') {
+                continue;
+            }
+
+            $validatedAliases[$key] = $value;
+        }
+
+        if ($validatedAliases === []) {
+            throw new RuntimeException('Aliases array is empty');
+        }
+
+        return $validatedAliases;
     }
 
     /**
-     * @param array<string, string> $aliases
+     * @param non-empty-array<non-empty-string, non-empty-string> $aliases
      */
     private function generatePhpFile(array $aliases): string
     {

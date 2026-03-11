@@ -3,6 +3,6 @@ FROM php:8.3-cli-alpine
 WORKDIR /app
 
 COPY src/ ./src/
-COPY bin/ ./bin/    
+COPY bin/ ./bin/
 
-ENTRYPOINT ["php", "./bin/console.php"]
+ENTRYPOINT ["php", "/app/bin/console.php"]

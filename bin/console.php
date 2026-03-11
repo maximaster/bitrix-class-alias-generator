@@ -2,18 +2,13 @@
 
 declare(strict_types=1);
 
+use Maximaster\BitrixAliases\ConsoleApplication;
+
+require_once __DIR__ . '/../src/Command.php';
+require_once __DIR__ . '/../src/ConsoleApplication.php';
 require_once __DIR__ . '/../src/Generator.php';
+require_once __DIR__ . '/../src/HelpRequestedException.php';
+require_once __DIR__ . '/../src/ModuleResolver.php';
 
-use Maximaster\BitrixAliases\Generator;
-
-if ($argc < 3) {
-    echo 'Missing args: <document_root> <output_stub>' . PHP_EOL;
-    exit(1);
-}
-
-$documentRoot = $argv[1];
-$destinationPath = $argv[2];
-
-$generator = new Generator();
-$generator->generate($documentRoot, $destinationPath);
-echo sprintf('Success: Aliases generated at %s', $destinationPath) . PHP_EOL;
+$application = new ConsoleApplication();
+exit($application->run($argv));
